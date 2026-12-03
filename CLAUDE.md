@@ -37,6 +37,8 @@ Themenfindung (Pain-Points, Use-Cases, funktionale/nicht-funktionale Anforderung
 - Setup-Anleitung: `...\Moodle-Archiv\_Web\acidsepp.github.io\sites\mobileComputingWindows.md`
 
 ## Ordner
+Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). Keine Secrets und keine persönlichen Notizen committen (`docs/heute-abend.md` ist ignoriert). `web\` wird per `.github\workflows\pages.yml` auf https://moebakr.github.io/haushalt-app/ veröffentlicht.
+- `web\` iPhone-Web-App (PWA), bisher nur Startseite
 - `docs\` Pitch (`pitch.md`), Checkliste (`heute-abend.md`), später Designbeschreibung, Testfälle
 - `app\` Android-Projekt (Kotlin/Compose, Demo-Repository ohne Backend lauffähig)
 - `supabase\schema.sql` Datenbank, RLS, RPCs für App und Bot
