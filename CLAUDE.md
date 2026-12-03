@@ -1,0 +1,54 @@
+# Haushalts-App – Studienprojekt Mobile Computing (WiSe 2026/27)
+
+Einzelprojekt von Moe für Mobile Computing bei M.Sc. Yannick Weber (HAW Landshut). Arbeitstitel „Haushalts-App“.
+
+## Idee
+Haushalts-Organisation für **mehrere Haushalte** (Moes Haushalt bzw. der seiner Freundin, der Haushalt seiner Mutter):
+- Artikel anlegen: **fix/wiederkehrend** (Intervall) oder **einmalig**, auch per **Barcode-Scan**
+- gemeinsame Einkaufsliste je Haushalt, live synchron; fixe Artikel kommen **automatisch** auf die Liste
+- Einkäufe erfassen (wer, wo, wie viel) und **Finanzübersicht** je Haushalt
+- Bewohner ohne App melden per **Chat-Bot (n8n)**: Text oder Sprachnachricht, in jeder Sprache (z. B. Arabisch); der Bot trägt in die Liste des richtigen Haushalts ein
+
+## Nutzer (5)
+Moe (Bewohner in beiden Haushalten, wechselt in der App), Astrid (Freundin, nur Haushalt A „Wohnung Astrid“), Mama (nur Haushalt B, **App auf Arabisch/RTL**, schickt Sprachnachrichten), Stiefvater (nur Haushalt B). Jeder sieht nur seine Haushalte (RLS).
+
+## Entscheidungen
+- **Android nativ: Kotlin + Jetpack Compose** (Kursinhalt). iOS nativ verworfen: braucht Mac/Xcode, Sideloading mit kostenloser Apple-ID läuft nach 7 Tagen ab.
+- Demo in der Präsentation muss auf einem **physischen Android-Gerät** laufen.
+- App zweisprachig: `values` (de) und `values-ar` (ar, RTL), Sprache je Nutzer.
+- iOS-Web-App (PWA) nur als klickbares Mockup bzw. optionale Zusatzanforderung.
+- Backend: **Supabase** (Postgres, Auth, Realtime, RLS). Schema: `supabase\schema.sql` (validiert, noch nicht eingespielt). Projekt fehlt noch: Gratis-Limit (2 Projekte) erreicht, Moe entscheidet neue Pro-Organisation (~25 $/Monat) oder Pausieren eines Gratis-Projekts.
+- Bot: **Telegram** (WhatsApp optional). Kein öffentlicher Port: Python-Brücke (`bot\bridge.py`) pollt Telegram, schreibt Sprachnachrichten lokal mit faster-whisper ab (GTX 1080 Ti, CPU-Fallback) und ruft den lokalen n8n-Webhook auf. n8n-Workflow: `bot_context` → **Claude-API** (strukturierte JSON-Ausgabe, Modell in `bot\settings.json`, Standard `claude-opus-5-5`; `claude-haiku-5-5` deutlich günstiger, Wahl liegt bei Moe) → `bot_apply` → Antwort. Codex/ChatGPT- oder Claude-Abo sind als API für n8n nicht nutzbar.
+- n8n 2.50.6 global per npm, nur 127.0.0.1:5678, Daten in `~\.n8n`, Logs in `%LOCALAPPDATA%\haushalts-bot`. Keys nur per Umgebungsvariable aus dem Windows-Tresor (`bot\start-bot.ps1`), Webhook-Secret wird bei jedem Start neu erzeugt. Workflows werden aus `n8n\build_workflows.py` erzeugt und per `n8n import:workflow` eingespielt; Änderungen dort machen, nicht nur in der n8n-Oberfläche.
+
+## Termine
+- **04.12.2026, 12:50, J119:** Pitch nachholen = Milestone 1 (Weber ab 12:00 da). Vorlesung ist am selben Tag dorthin verschoben.
+- **18.12.2026:** Praktikum, Milestone 2
+- **10.01.2027, 23:59:** Abgabe als ZIP in Moodle (Code + Testdaten, 1–2 Seiten Designbeschreibung in 12 pt mit umgesetzten optionalen Anforderungen und „was ich anders machen würde“, Folien, Testfälle)
+- 15.01.2027: letztes Praktikum (nach der Abgabe)
+- Moodle „Terminwahl Projektpräsentation“ offen bis 10.01.2027
+
+## Bewertung (je 25 %)
+Themenfindung (Pain-Points, Use-Cases, funktionale/nicht-funktionale Anforderungen, Mock-ups, Lösungsideen) · Dokumentation · Präsentation · Umsetzung (Milestones M1–M4).
+
+## Quellen
+- Kursarchiv: `C:\Users\Moe\OneDrive\Uni OneDrive Ordner\Moodle-Archiv\2026_27 WiSe Mobile Computing (Weber)\` (Skripte: Kotlin, Android-Grundlagen, Jetpack Compose, Concurrency; Projekt-PDF unter `03 Projekt\`)
+- Webers Beispiele: `...\Moodle-Archiv\_Web\github.com\AcidSepp\` (`kotlin-examples.zip`, `mobileComputing-playground.zip`)
+- Setup-Anleitung: `...\Moodle-Archiv\_Web\acidsepp.github.io\sites\mobileComputingWindows.md`
+
+## Ordner
+- `docs\` Pitch (`pitch.md`), Checkliste (`heute-abend.md`), später Designbeschreibung, Testfälle
+- `app\` Android-Projekt (Kotlin/Compose, Demo-Repository ohne Backend lauffähig)
+- `supabase\schema.sql` Datenbank, RLS, RPCs für App und Bot
+- `n8n\` Workflow-Generator und `workflows\*.json`
+- `bot\` Telegram-Brücke, `settings.json` (Supabase-URL, Modelle, keine Secrets), `start-bot.ps1` / `stop-bot.ps1`, eigenes `.venv`
+- `mockup\design-canvas\` Quelle des klickbaren Mockups (Design-Canvas https://claude.ai/artifact/NzArUBKGXXcxQGDGdTLDeP)
+
+## Secrets (Windows-Tresor, Dienst pc-manager)
+`anthropic-api-key`, `telegram-bot-token`, `haushalt-supabase-secret-key` (setzt Moe selbst).
+
+## Offen
+- Supabase-Projekt anlegen, Schema einspielen, URL in `bot\settings.json` und App-`local.properties`
+- Android-Testgerät für die Demo
+- Android Studio ist noch nicht installiert (JDK 25 und adb sind vorhanden), BIOS-Virtualisierung aus
+- Autostart von n8n und Brücke bei Windows-Anmeldung (Aufgabenplanung), falls gewünscht

@@ -1,0 +1,2 @@
+# R8 ist im Release deaktiviert (optimization.enable = false), siehe app/build.gradle.kts.
+# Falls es aktiviert wird: kotlinx.serialization bringt eigene Keep-Regeln mit.

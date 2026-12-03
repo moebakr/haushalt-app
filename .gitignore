@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Lokale Einstellungen und Secrets (Keys liegen im Windows-Tresor, nie im Repo)
+.env
+*.local.json
+local.properties
+
+# Persönliche Notizen
+docs/heute-abend.md
+
+# Betriebssystem/Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- العربية. Compose spiegelt das Layout bei Arabisch automatisch (RTL, android:supportsRtl="true"). -->
+<resources>
+  <string name="app_name">تطبيق المنزل</string>
+
+  <!-- عام -->
+  <string name="action_add">إضافة</string>
+  <string name="action_back">رجوع</string>
+  <string name="action_cancel">إلغاء</string>
+  <string name="action_delete">حذف</string>
+  <string name="action_edit">تعديل</string>
+  <string name="action_ok">حسنًا</string>
+  <string name="action_save">حفظ</string>
+  <string name="action_undo">تراجع</string>
+  <string name="error_generic">حدث خطأ ما.</string>
+  <string name="error_invalid_amount">يرجى إدخال مبلغ صحيح</string>
+
+  <!-- التنقل -->
+  <string name="tab_list">القائمة</string>
+  <string name="tab_items">الأصناف</string>
+  <string name="tab_finance">المصاريف</string>
+  <string name="tab_settings">الإعدادات</string>
+  <string name="household_switch">تبديل المنزل</string>
+  <string name="household_add">إنشاء منزل أو الانضمام إليه</string>
+
+  <!-- العرض التجريبي -->
+  <string name="demo_badge">تجريبي</string>
+  <string name="demo_title">الوضع التجريبي</string>
+  <string name="demo_explanation">لا يوجد اتصال بالخادم: البيانات محفوظة في الذاكرة فقط وتُعاد عند إعادة التشغيل. أي كلمة مرور من 6 أحرف على الأقل.</string>
+  <string name="demo_user_moe">الدخول باسم مو (منزلان)</string>
+  <string name="demo_user_astrid">الدخول باسم أستريد (شقة أستريد)</string>
+  <string name="demo_user_mama">الدخول باسم ماما (منزل العائلة)</string>
+  <string name="demo_user_samir">الدخول باسم سمير (منزل العائلة)</string>
+
+  <!-- تسجيل الدخول -->
+  <string name="auth_login_title">تسجيل الدخول</string>
+  <string name="auth_register_title">إنشاء حساب</string>
+  <string name="auth_email">البريد الإلكتروني</string>
+  <string name="auth_password">كلمة المرور</string>
+  <string name="auth_login">دخول</string>
+  <string name="auth_register">تسجيل</string>
+  <string name="auth_switch_to_login">لديك حساب؟ سجّل الدخول</string>
+  <string name="auth_switch_to_register">جديد هنا؟ أنشئ حسابًا</string>
+  <string name="auth_error_email">يرجى إدخال بريد إلكتروني صحيح</string>
+  <string name="auth_error_password">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل</string>
+  <string name="auth_confirm_email">اقتربت: يرجى تأكيد بريدك الإلكتروني ثم تسجيل الدخول.</string>
+
+  <!-- إنشاء منزل / الانضمام -->
+  <string name="setup_title">المنزل</string>
+  <string name="setup_welcome">أهلًا وسهلًا!</string>
+  <string name="setup_explanation">أنشئ منزلًا جديدًا أو انضم إلى منزل برمز الدعوة من أحد السكان.</string>
+  <string name="setup_create">منزل جديد</string>
+  <string name="setup_join">انضمام</string>
+  <string name="setup_household_name">اسم المنزل</string>
+  <string name="setup_invite_code">رمز الدعوة</string>
+  <string name="setup_invite_code_hint">6 أحرف، موجود في إعدادات المنزل</string>
+  <string name="setup_display_name">اسمك في المنزل</string>
+  <string name="setup_display_name_hint">هكذا يراك السكان الآخرون</string>
+  <string name="setup_error_name">يرجى إدخال اسم للمنزل</string>
+  <string name="setup_error_code">رمز الدعوة مكوّن من 6 أحرف</string>
+  <string name="setup_error_display_name">يرجى إدخال اسم</string>
+
+  <!-- قائمة المشتريات -->
+  <string name="list_empty">القائمة فارغة. أضف شيئًا في الأسفل أو امسح رمزًا شريطيًا.</string>
+  <string name="list_quick_add_hint">مثلًا: 2 كغ أرز</string>
+  <string name="list_add">إلى القائمة</string>
+  <string name="list_done_header">تم (%1$d)</string>
+  <string name="list_clear_done">تنظيف</string>
+  <string name="list_record_purchase">تسجيل مشتريات</string>
+  <string name="list_mark_done">تحديد كمنجز</string>
+  <string name="list_mark_open">إعادة فتح</string>
+  <string name="list_deleted">تم حذف «%1$s»</string>
+  <string name="list_auto_added">تمت إضافة %1$d من الأصناف المستحقة تلقائيًا</string>
+  <string name="source_app">من التطبيق</string>
+  <string name="source_bot">من روبوت المحادثة</string>
+  <string name="source_auto">تلقائيًا (صنف ثابت مستحق)</string>
+  <string name="source_scan">بمسح الرمز الشريطي</string>
+
+  <!-- الأصناف -->
+  <string name="items_filter_all">الكل</string>
+  <string name="items_refresh_auto">أضف الأصناف الثابتة المستحقة إلى القائمة</string>
+  <string name="items_nothing_due">لا شيء مستحق حاليًا</string>
+  <string name="items_empty">لا توجد أصناف بعد. أضف بعلامة + أو امسح رمزًا.</string>
+  <string name="items_add">إضافة صنف</string>
+  <string name="items_add_to_list">إلى القائمة</string>
+  <string name="items_added_to_list">«%1$s» موجود في القائمة</string>
+  <string name="items_on_list">موجود في القائمة</string>
+  <string name="items_every_days">كل %1$d يوم</string>
+  <string name="items_due_in">مستحق خلال %1$d يوم</string>
+  <string name="items_due_today">مستحق اليوم</string>
+  <string name="items_overdue">مستحق منذ %1$d يوم</string>
+  <string name="item_edit_title">صنف</string>
+  <string name="item_name">الاسم</string>
+  <string name="item_kind">النوع</string>
+  <string name="item_kind_recurring">ثابت</string>
+  <string name="item_kind_one_off">لمرة واحدة</string>
+  <string name="item_interval">المدة بالأيام</string>
+  <string name="item_interval_hint">يُضاف تلقائيًا إلى القائمة بعد هذا العدد من الأيام منذ آخر شراء</string>
+  <string name="item_category">الفئة</string>
+  <string name="item_qty">الكمية</string>
+  <string name="item_unit">الوحدة</string>
+  <string name="item_unit_hint">مثلًا: كغ، لتر، علبة</string>
+  <string name="item_barcode">الرمز الشريطي</string>
+  <string name="item_also_add_to_list">أضفه إلى القائمة أيضًا</string>
+  <string name="item_error_name">يرجى إدخال اسم</string>
+  <string name="item_error_interval">يرجى إدخال من 1 إلى 365 يومًا</string>
+  <string name="item_not_found">الصنف غير موجود</string>
+  <string name="item_delete_title">حذف الصنف؟</string>
+  <string name="item_delete_text">سيتم حذف «%1$s» من قائمة الأصناف. تبقى الإدخالات في قائمة المشتريات.</string>
+
+  <!-- الفئات -->
+  <string name="category_food">مواد غذائية</string>
+  <string name="category_produce">خضار وفواكه</string>
+  <string name="category_drinks">مشروبات</string>
+  <string name="category_drugstore">منظفات وعناية</string>
+  <string name="category_household">أدوات منزلية</string>
+  <string name="category_other">أخرى</string>
+
+  <!-- الماسح -->
+  <string name="scanner_title">مسح الرمز الشريطي</string>
+  <string name="scanner_hint">وجّه الكاميرا نحو الرمز الشريطي</string>
+  <string name="scanner_no_permission">يحتاج الماسح إلى إذن الكاميرا. يمكنك أيضًا كتابة الرمز في الأسفل.</string>
+  <string name="scanner_grant_permission">السماح بالكاميرا</string>
+  <string name="scanner_camera_error">الكاميرا غير متاحة. يرجى كتابة الرمز في الأسفل.</string>
+  <string name="scanner_manual">اكتب الرمز الشريطي</string>
+  <string name="scanner_lookup">بحث</string>
+  <string name="scanner_code">الرمز %1$s</string>
+  <string name="scanner_looking_up">جارٍ البحث عن المنتج …</string>
+  <string name="scanner_known_item">صنف معروف: %1$s</string>
+  <string name="scanner_source_off">المصدر: Open Food Facts</string>
+  <string name="scanner_unknown">منتج غير معروف</string>
+  <string name="scanner_lookup_failed">فشل البحث عن المنتج (لا يوجد اتصال؟)</string>
+  <string name="scanner_create_item">إضافته كصنف</string>
+  <string name="scanner_again">متابعة المسح</string>
+
+  <!-- المصاريف -->
+  <string name="finance_prev_month">الشهر السابق</string>
+  <string name="finance_next_month">الشهر التالي</string>
+  <string name="finance_total">مصاريف الشهر</string>
+  <string name="finance_remaining">متبقٍ %1$s من ميزانية %2$s</string>
+  <string name="finance_over_budget">تجاوز الميزانية %2$s بمقدار %1$s</string>
+  <string name="finance_no_budget">لم تُحدَّد ميزانية شهرية</string>
+  <string name="finance_previous_month">الشهر الماضي: %1$s</string>
+  <string name="finance_edit_budget">تحديد الميزانية</string>
+  <string name="finance_budget_label">الميزانية الشهرية (فارغ = بلا ميزانية)</string>
+  <string name="finance_budget_saved">تم حفظ الميزانية</string>
+  <string name="finance_by_category">حسب الفئة</string>
+  <string name="finance_by_member">حسب الساكن</string>
+  <string name="finance_purchases">المشتريات</string>
+  <string name="finance_empty">لم تُسجَّل مشتريات في هذا الشهر.</string>
+  <string name="finance_unknown_member">غير معروف</string>
+
+  <!-- تسجيل مشتريات -->
+  <string name="purchase_title">تسجيل مشتريات</string>
+  <string name="purchase_add">تسجيل مشتريات</string>
+  <string name="purchase_total">المبلغ</string>
+  <string name="purchase_store">المتجر</string>
+  <string name="purchase_paid_by">دفع بواسطة</string>
+  <string name="purchase_date">التاريخ</string>
+  <string name="purchase_today">اليوم</string>
+  <string name="purchase_yesterday">أمس</string>
+  <string name="purchase_two_days_ago">أول أمس</string>
+  <string name="purchase_note">ملاحظة</string>
+
+  <!-- الإعدادات -->
+  <string name="settings_language">اللغة</string>
+  <string name="settings_invite_title">دعوة السكان</string>
+  <string name="settings_invite_text">بهذا الرمز ينضم الآخرون إلى منزل «%1$s» في التطبيق:</string>
+  <string name="settings_invite_share">مشاركة الرمز</string>
+  <string name="settings_invite_share_text">انضم إلى منزلي «%1$s» في تطبيق المنزل. رمز الدعوة: %2$s</string>
+  <string name="settings_members">السكان</string>
+  <string name="settings_add_bot_member">إضافة ساكن بدون التطبيق</string>
+  <string name="settings_add_bot_member_hint">للسكان الذين يكتبون فقط عبر روبوت تيليغرام. بعد ذلك اضغط «تيليغرام» وأرسل الرمز إليهم.</string>
+  <string name="settings_member_language">لغة الروبوت</string>
+  <string name="settings_member_added">تمت إضافة %1$s</string>
+  <string name="settings_signed_in_as">تم الدخول باسم %1$s</string>
+  <string name="settings_sign_out">تسجيل الخروج</string>
+  <string name="member_me">%1$s (أنت)</string>
+  <string name="member_owner">المالك</string>
+  <string name="member_member">ساكن</string>
+  <string name="member_has_app">التطبيق</string>
+  <string name="member_bot_only">الروبوت فقط</string>
+  <string name="member_telegram_linked">تيليغرام متصل</string>
+  <string name="language_de">الألمانية</string>
+  <string name="language_ar">العربية</string>
+  <string name="language_en">الإنجليزية</string>
+
+  <!-- تيليغرام -->
+  <string name="telegram_connect">تيليغرام</string>
+  <string name="telegram_title">ربط تيليغرام: %1$s</string>
+  <string name="telegram_instructions">افتح روبوت المنزل في تيليغرام وأرسل هذه الرسالة:</string>
+  <string name="telegram_valid">الرمز صالح لمدة 24 ساعة ولمرة واحدة فقط.</string>
+</resources>

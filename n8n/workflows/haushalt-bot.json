@@ -1,0 +1,473 @@
+{
+  "id": "HaushaltBot00001",
+  "name": "Haushalt-Bot (Telegram)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0c1a0e38-fbea-5c57-ad01-b0c8a9d83290",
+      "name": "Telegram-Bridge",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "2e8f78ec-df8a-5595-bbbb-90bd2b12fd97",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "haushalt-bot",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "8c05484d-916f-5bc0-97c7-03ad6fdd135a",
+      "name": "Secret ok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c6a77e78-9290-558f-85b0-06250d2ee349",
+              "leftValue": "={{ $json.headers['x-bot-secret'] }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "={{ $env.BOT_WEBHOOK_SECRET }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e0fe2baa-69ae-58b3-846f-e2fb4c0dd3f3",
+      "name": "Abweisen",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        520
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ reply: '' }) }}",
+        "options": {
+          "responseCode": 403
+        }
+      }
+    },
+    {
+      "id": "93da49dd-ce41-5721-ba29-ed3ab2fedf40",
+      "name": "Verknüpfungscode?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a2a828bc-2a98-5795-96e2-52192199d8ae",
+              "leftValue": "={{ /^\\/start\\s+\\d{6}\\s*$/.test(String($('Telegram-Bridge').first().json.body.text || '').trim()) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "bb2088fd-5afa-5645-beba-09e24d52eb32",
+      "name": "bot_link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HAUSHALT_SUPABASE_URL }}/rest/v1/rpc/bot_link",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.HAUSHALT_SUPABASE_SERVICE_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_code: String($('Telegram-Bridge').first().json.body.text).trim().split(/\\s+/)[1], p_telegram_user_id: $('Telegram-Bridge').first().json.body.telegram_user_id }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "eaa712b9-42f7-58ce-96f3-0ce5f946ae44",
+      "name": "Antwort Verknüpfung",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ reply: $json.ok ? ($json.language === 'ar' ? 'تم الربط. أنت الآن في: ' + $json.household + '. أرسل لي ما ينقص، نصاً أو رسالة صوتية.' : 'Verbunden. Aktiver Haushalt: ' + $json.household + '. Schick mir einfach, was fehlt, als Text oder Sprachnachricht.') : 'Der Code ist ungültig oder abgelaufen. Hol dir in der App unter Mehr einen neuen. / الرمز غير صالح أو منتهي. اطلب رمزاً جديداً من التطبيق.' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "964cc856-42c8-56d8-80d3-701ce67ea1f7",
+      "name": "bot_context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HAUSHALT_SUPABASE_URL }}/rest/v1/rpc/bot_context",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.HAUSHALT_SUPABASE_SERVICE_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_telegram_user_id: $('Telegram-Bridge').first().json.body.telegram_user_id }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "4676170c-1467-5f26-84b1-c39f9ad5c0c8",
+      "name": "Verknüpft?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5bf5919a-a464-5218-8e33-c6f45a893389",
+              "leftValue": "={{ $json.linked }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c36bf679-5617-54be-9b01-f08f509c3161",
+      "name": "Antwort nicht verknüpft",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        560
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ reply: 'Ich kenne dich noch nicht. Öffne die Haushalts-App, tippe auf Mehr › Telegram verbinden und schick mir dann /start und den Code. / لا أعرفك بعد. افتح تطبيق المنزل، اضغط على المزيد › ربط تيليجرام، ثم أرسل لي ‎/start‎ مع الرمز.' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "441092d6-0bb1-5d24-8e10-75347e2a2790",
+      "name": "Anfrage bauen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        320
+      ],
+      "parameters": {
+        "jsCode": "const SYSTEM_PROMPT = \"You run the Telegram bot of a household app. Members of a household send short text messages or voice messages (already transcribed, so expect transcription errors) in German, Arabic or other languages. Many of them never open the app, so the bot is how they put things on the shared shopping list and report what they bought.\\n\\nTurn each message into actions on the household data, then write a short reply.\\n\\nActions:\\n- add: put an item on the shopping list. name is the item, qty a number (1 if not said), unit a short unit such as kg, g, l, Pkg. or Stk. when the person says one.\\n- bought: items from the open list were bought. name must match an open list entry.\\n- remove: take an item off the list without buying it.\\n- purchase: someone paid for shopping. total is the amount in the household currency; store if mentioned; category is one of lebensmittel, drogerie, haushalt, sonstiges.\\n- switch_household: only when the person clearly names another of their households. household is that household's exact name from <context>. Put it first, because later actions go to the active household.\\n\\nHow to name items: when the message means an item that is already in known_items or open_list, reuse that exact spelling, even if the person used another language. Otherwise keep the item in the language the person used, written the way it appears on a shopping list (German nouns capitalised).\\n\\nDo not invent items, amounts, prices or stores. If a message is unclear, return no actions and ask one short question. Questions such as \\\"what is on the list?\\\" or \\\"how much did we spend this month?\\\" get an answer from <context> and no actions.\\n\\nreply: write in the member's language (language field: de German, ar Arabic, en English); if the message is clearly in another language, answer in that one. One to three short sentences of plain text, no Markdown, no emoji. Say what you changed and in which household.\";\nconst OUTPUT_SCHEMA = {\"type\": \"object\", \"properties\": {\"actions\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"type\": {\"type\": \"string\", \"enum\": [\"add\", \"bought\", \"remove\", \"purchase\", \"switch_household\"]}, \"name\": {\"type\": \"string\"}, \"qty\": {\"type\": \"number\"}, \"unit\": {\"type\": \"string\"}, \"total\": {\"type\": \"number\"}, \"store\": {\"type\": \"string\"}, \"category\": {\"type\": \"string\", \"enum\": [\"lebensmittel\", \"drogerie\", \"haushalt\", \"sonstiges\"]}, \"household\": {\"type\": \"string\"}}, \"required\": [\"type\"], \"additionalProperties\": false}}, \"reply\": {\"type\": \"string\"}}, \"required\": [\"actions\", \"reply\"], \"additionalProperties\": false};\nconst ctx = $input.first().json;\nconst msg = $('Telegram-Bridge').first().json.body;\nconst context = {\n  member: ctx.display_name,\n  language: ctx.language,\n  active_household: ctx.active_household,\n  households: ctx.households,\n  open_list: ctx.open_list,\n  known_items: ctx.known_items,\n  month_spent: ctx.month_spent,\n  today: new Date().toISOString().slice(0, 10),\n};\nconst kind = msg.kind === 'voice' ? 'voice message, transcribed' : 'text message';\nconst user = '<context>\\n' + JSON.stringify(context) + '\\n</context>\\n\\n'\n  + '<message from=\"' + String(ctx.display_name).replace(/\"/g, '') + '\" kind=\"' + kind + '\">\\n'\n  + String(msg.text || '').slice(0, 4000) + '\\n</message>';\nreturn [{ json: { request: {\n  max_tokens: 4000,\n  system: SYSTEM_PROMPT,\n  output_config: { effort: 'low', format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },\n  messages: [{ role: 'user', content: user }],\n} } }];"
+      }
+    },
+    {
+      "id": "fb4c9e52-d0f4-5a36-8981-364226d02a2f",
+      "name": "Claude",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.ANTHROPIC_API_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2026-10-21"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign({ model: $env.HAUSHALT_BOT_MODEL || 'claude-opus-5-5' }, $json.request)) }}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "id": "6bb8443f-f837-5b5d-b2b2-8fb04e2cb541",
+      "name": "Antwort lesen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        320
+      ],
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst msg = $('Telegram-Bridge').first().json.body;\nconst block = (res.content || []).find((c) => c.type === 'text');\nlet out = null;\nif (block && res.stop_reason !== 'refusal' && res.stop_reason !== 'max_tokens') {\n  try { out = JSON.parse(block.text); } catch (e) { out = null; }\n}\nif (!out) {\n  out = { actions: [], reply: 'Das konnte ich gerade nicht verarbeiten, bitte noch einmal schicken. / لم أستطع معالجة الرسالة، أرسلها مرة أخرى من فضلك.' };\n}\nreturn [{ json: {\n  telegram_user_id: msg.telegram_user_id,\n  actions: Array.isArray(out.actions) ? out.actions : [],\n  reply: out.reply || 'OK',\n} }];"
+      }
+    },
+    {
+      "id": "527f387d-50d4-5d8e-a2b9-552915d57b2d",
+      "name": "bot_apply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HAUSHALT_SUPABASE_URL }}/rest/v1/rpc/bot_apply",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.HAUSHALT_SUPABASE_SERVICE_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_telegram_user_id: $json.telegram_user_id, p_actions: $json.actions }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "80fcbb1b-2da0-549c-8318-c58bcb4d0fc2",
+      "name": "Antwort senden",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ reply: $('Antwort lesen').first().json.reply + ($json.ok === false ? ' (Speichern fehlgeschlagen)' : '') }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Telegram-Bridge": {
+      "main": [
+        [
+          {
+            "node": "Secret ok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Secret ok?": {
+      "main": [
+        [
+          {
+            "node": "Verknüpfungscode?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Abweisen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verknüpfungscode?": {
+      "main": [
+        [
+          {
+            "node": "bot_link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "bot_context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bot_link": {
+      "main": [
+        [
+          {
+            "node": "Antwort Verknüpfung",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bot_context": {
+      "main": [
+        [
+          {
+            "node": "Verknüpft?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verknüpft?": {
+      "main": [
+        [
+          {
+            "node": "Anfrage bauen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Antwort nicht verknüpft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anfrage bauen": {
+      "main": [
+        [
+          {
+            "node": "Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude": {
+      "main": [
+        [
+          {
+            "node": "Antwort lesen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Antwort lesen": {
+      "main": [
+        [
+          {
+            "node": "bot_apply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bot_apply": {
+      "main": [
+        [
+          {
+            "node": "Antwort senden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {},
+  "tags": []
+}

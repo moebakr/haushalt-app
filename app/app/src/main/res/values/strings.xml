@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Deutsch (Standard). Arabische Übersetzung: values-ar/strings.xml -->
+<resources>
+  <string name="app_name">Haushalts-App</string>
+
+  <!-- Allgemein -->
+  <string name="action_add">Hinzufügen</string>
+  <string name="action_back">Zurück</string>
+  <string name="action_cancel">Abbrechen</string>
+  <string name="action_delete">Löschen</string>
+  <string name="action_edit">Bearbeiten</string>
+  <string name="action_ok">OK</string>
+  <string name="action_save">Speichern</string>
+  <string name="action_undo">Rückgängig</string>
+  <string name="error_generic">Etwas ist schiefgelaufen.</string>
+  <string name="error_invalid_amount">Bitte einen gültigen Betrag eingeben</string>
+
+  <!-- Navigation -->
+  <string name="tab_list">Liste</string>
+  <string name="tab_items">Artikel</string>
+  <string name="tab_finance">Finanzen</string>
+  <string name="tab_settings">Einstellungen</string>
+  <string name="household_switch">Haushalt wechseln</string>
+  <string name="household_add">Haushalt anlegen oder beitreten</string>
+
+  <!-- Demo -->
+  <string name="demo_badge">Demo</string>
+  <string name="demo_title">Demo-Modus</string>
+  <string name="demo_explanation">Kein Backend verbunden: Die Daten liegen nur im Speicher und werden beim Neustart zurückgesetzt. Beliebiges Passwort ab 6 Zeichen.</string>
+  <string name="demo_user_moe">Als Moe (zwei Haushalte)</string>
+  <string name="demo_user_astrid">Als Astrid (Wohnung Astrid)</string>
+  <string name="demo_user_mama">Als Mama (Haushalt Familie)</string>
+  <string name="demo_user_samir">Als Samir (Haushalt Familie)</string>
+
+  <!-- Anmelden -->
+  <string name="auth_login_title">Anmelden</string>
+  <string name="auth_register_title">Konto erstellen</string>
+  <string name="auth_email">E-Mail</string>
+  <string name="auth_password">Passwort</string>
+  <string name="auth_login">Anmelden</string>
+  <string name="auth_register">Registrieren</string>
+  <string name="auth_switch_to_login">Schon ein Konto? Anmelden</string>
+  <string name="auth_switch_to_register">Neu hier? Konto erstellen</string>
+  <string name="auth_error_email">Bitte eine gültige E-Mail-Adresse eingeben</string>
+  <string name="auth_error_password">Das Passwort braucht mindestens 6 Zeichen</string>
+  <string name="auth_confirm_email">Fast geschafft: Bitte bestätige deine E-Mail-Adresse und melde dich dann an.</string>
+
+  <!-- Haushalt anlegen / beitreten -->
+  <string name="setup_title">Haushalt</string>
+  <string name="setup_welcome">Willkommen!</string>
+  <string name="setup_explanation">Lege einen Haushalt an oder tritt mit dem Einladungscode eines Bewohners bei.</string>
+  <string name="setup_create">Neuer Haushalt</string>
+  <string name="setup_join">Beitreten</string>
+  <string name="setup_household_name">Name des Haushalts</string>
+  <string name="setup_invite_code">Einladungscode</string>
+  <string name="setup_invite_code_hint">6 Zeichen, steht in den Einstellungen des Haushalts</string>
+  <string name="setup_display_name">Dein Name im Haushalt</string>
+  <string name="setup_display_name_hint">So sehen dich die anderen Bewohner</string>
+  <string name="setup_error_name">Bitte einen Namen für den Haushalt eingeben</string>
+  <string name="setup_error_code">Der Einladungscode hat 6 Zeichen</string>
+  <string name="setup_error_display_name">Bitte einen Namen eingeben</string>
+
+  <!-- Einkaufsliste -->
+  <string name="list_empty">Die Liste ist leer. Unten etwas eintragen oder einen Barcode scannen.</string>
+  <string name="list_quick_add_hint">z. B. 2 l Milch</string>
+  <string name="list_add">Auf die Liste</string>
+  <string name="list_done_header">Erledigt (%1$d)</string>
+  <string name="list_clear_done">Aufräumen</string>
+  <string name="list_record_purchase">Einkauf erfassen</string>
+  <string name="list_mark_done">Als erledigt markieren</string>
+  <string name="list_mark_open">Wieder öffnen</string>
+  <string name="list_deleted">„%1$s“ gelöscht</string>
+  <string name="list_auto_added">%1$d fällige Artikel automatisch ergänzt</string>
+  <string name="source_app">Aus der App</string>
+  <string name="source_bot">Vom Chat-Bot</string>
+  <string name="source_auto">Automatisch (fixer Artikel fällig)</string>
+  <string name="source_scan">Per Barcode-Scan</string>
+
+  <!-- Artikel -->
+  <string name="items_filter_all">Alle</string>
+  <string name="items_refresh_auto">Fällige fixe Artikel auf die Liste</string>
+  <string name="items_nothing_due">Gerade ist nichts fällig</string>
+  <string name="items_empty">Noch keine Artikel. Mit + anlegen oder scannen.</string>
+  <string name="items_add">Artikel anlegen</string>
+  <string name="items_add_to_list">Auf die Liste</string>
+  <string name="items_added_to_list">„%1$s“ steht auf der Liste</string>
+  <string name="items_on_list">Steht schon auf der Liste</string>
+  <string name="items_every_days">alle %1$d Tage</string>
+  <string name="items_due_in">fällig in %1$d Tagen</string>
+  <string name="items_due_today">heute fällig</string>
+  <string name="items_overdue">seit %1$d Tagen fällig</string>
+  <string name="item_edit_title">Artikel</string>
+  <string name="item_name">Name</string>
+  <string name="item_kind">Art</string>
+  <string name="item_kind_recurring">Fix</string>
+  <string name="item_kind_one_off">Einmalig</string>
+  <string name="item_interval">Intervall in Tagen</string>
+  <string name="item_interval_hint">Kommt nach so vielen Tagen seit dem letzten Kauf automatisch auf die Liste</string>
+  <string name="item_category">Kategorie</string>
+  <string name="item_qty">Menge</string>
+  <string name="item_unit">Einheit</string>
+  <string name="item_unit_hint">z. B. kg, l, Pack</string>
+  <string name="item_barcode">Barcode</string>
+  <string name="item_also_add_to_list">Auch gleich auf die Liste setzen</string>
+  <string name="item_error_name">Bitte einen Namen eingeben</string>
+  <string name="item_error_interval">Bitte 1 bis 365 Tage eingeben</string>
+  <string name="item_not_found">Artikel nicht gefunden</string>
+  <string name="item_delete_title">Artikel löschen?</string>
+  <string name="item_delete_text">„%1$s“ wird aus dem Artikelstamm entfernt. Einträge auf der Liste bleiben.</string>
+
+  <!-- Kategorien -->
+  <string name="category_food">Lebensmittel</string>
+  <string name="category_produce">Obst &amp; Gemüse</string>
+  <string name="category_drinks">Getränke</string>
+  <string name="category_drugstore">Drogerie</string>
+  <string name="category_household">Haushalt</string>
+  <string name="category_other">Sonstiges</string>
+
+  <!-- Scanner -->
+  <string name="scanner_title">Barcode scannen</string>
+  <string name="scanner_hint">Barcode in den Bildausschnitt halten</string>
+  <string name="scanner_no_permission">Für den Scanner braucht die App Zugriff auf die Kamera. Du kannst den Code auch unten eintippen.</string>
+  <string name="scanner_grant_permission">Kamera erlauben</string>
+  <string name="scanner_camera_error">Kamera nicht verfügbar. Code bitte unten eintippen.</string>
+  <string name="scanner_manual">Barcode eintippen</string>
+  <string name="scanner_lookup">Suchen</string>
+  <string name="scanner_code">Code %1$s</string>
+  <string name="scanner_looking_up">Suche Produkt …</string>
+  <string name="scanner_known_item">Bekannter Artikel: %1$s</string>
+  <string name="scanner_source_off">Quelle: Open Food Facts</string>
+  <string name="scanner_unknown">Produkt unbekannt</string>
+  <string name="scanner_lookup_failed">Produktsuche fehlgeschlagen (keine Verbindung?)</string>
+  <string name="scanner_create_item">Als Artikel anlegen</string>
+  <string name="scanner_again">Weiter scannen</string>
+
+  <!-- Finanzen -->
+  <string name="finance_prev_month">Vorheriger Monat</string>
+  <string name="finance_next_month">Nächster Monat</string>
+  <string name="finance_total">Ausgaben im Monat</string>
+  <string name="finance_remaining">Noch %1$s von %2$s Budget</string>
+  <string name="finance_over_budget">%1$s über dem Budget von %2$s</string>
+  <string name="finance_no_budget">Kein Monatsbudget festgelegt</string>
+  <string name="finance_previous_month">Vormonat: %1$s</string>
+  <string name="finance_edit_budget">Budget festlegen</string>
+  <string name="finance_budget_label">Monatsbudget (leer = keins)</string>
+  <string name="finance_budget_saved">Budget gespeichert</string>
+  <string name="finance_by_category">Nach Kategorie</string>
+  <string name="finance_by_member">Nach Bewohner</string>
+  <string name="finance_purchases">Einkäufe</string>
+  <string name="finance_empty">In diesem Monat wurden keine Einkäufe erfasst.</string>
+  <string name="finance_unknown_member">Unbekannt</string>
+
+  <!-- Einkauf erfassen -->
+  <string name="purchase_title">Einkauf erfassen</string>
+  <string name="purchase_add">Einkauf erfassen</string>
+  <string name="purchase_total">Betrag</string>
+  <string name="purchase_store">Geschäft</string>
+  <string name="purchase_paid_by">Bezahlt von</string>
+  <string name="purchase_date">Datum</string>
+  <string name="purchase_today">Heute</string>
+  <string name="purchase_yesterday">Gestern</string>
+  <string name="purchase_two_days_ago">Vorgestern</string>
+  <string name="purchase_note">Notiz</string>
+
+  <!-- Einstellungen -->
+  <string name="settings_language">Sprache</string>
+  <string name="settings_invite_title">Bewohner einladen</string>
+  <string name="settings_invite_text">Mit diesem Code treten andere dem Haushalt „%1$s“ in der App bei:</string>
+  <string name="settings_invite_share">Code teilen</string>
+  <string name="settings_invite_share_text">Tritt meinem Haushalt „%1$s“ in der Haushalts-App bei. Einladungscode: %2$s</string>
+  <string name="settings_members">Bewohner</string>
+  <string name="settings_add_bot_member">Bewohner ohne App anlegen</string>
+  <string name="settings_add_bot_member_hint">Für Bewohner, die nur über den Telegram-Bot schreiben. Danach „Telegram verbinden“ antippen und den Code weitergeben.</string>
+  <string name="settings_member_language">Sprache des Bots</string>
+  <string name="settings_member_added">%1$s angelegt</string>
+  <string name="settings_signed_in_as">Angemeldet als %1$s</string>
+  <string name="settings_sign_out">Abmelden</string>
+  <string name="member_me">%1$s (du)</string>
+  <string name="member_owner">Besitzer</string>
+  <string name="member_member">Bewohner</string>
+  <string name="member_has_app">App</string>
+  <string name="member_bot_only">nur Bot</string>
+  <string name="member_telegram_linked">Telegram verbunden</string>
+  <string name="language_de">Deutsch</string>
+  <string name="language_ar">Arabisch</string>
+  <string name="language_en">Englisch</string>
+
+  <!-- Telegram -->
+  <string name="telegram_connect">Telegram</string>
+  <string name="telegram_title">Telegram verbinden: %1$s</string>
+  <string name="telegram_instructions">Öffne in Telegram den Haushalts-Bot und sende diese Nachricht:</string>
+  <string name="telegram_valid">Der Code gilt 24 Stunden und nur einmal.</string>
+</resources>

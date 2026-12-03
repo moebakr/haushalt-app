@@ -1,0 +1,8 @@
+## Kopie als local.properties speichern (wird nicht eingecheckt).
+## Android Studio trägt sdk.dir selbst ein.
+# sdk.dir=C\:\Users\Moe\AppData\Local\Android\Sdk
+
+## Leer lassen = Demo-Modus (Daten im Speicher, kein Backend).
+## Werte aus Supabase > Project Settings > API (Publishable key, nicht service_role!).
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=

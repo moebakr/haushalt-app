@@ -1,0 +1,75 @@
+{
+  "id": "HaushaltAuto0001",
+  "name": "Auto-Einkaufsliste (täglich)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a793dc36-48c3-5b7d-8362-03782bd0850d",
+      "name": "Täglich 6 Uhr",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "8a8f6224-4bab-5201-84a0-5d6d684313b0",
+      "name": "refresh_auto_list",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HAUSHALT_SUPABASE_URL }}/rest/v1/rpc/refresh_auto_list",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.HAUSHALT_SUPABASE_SERVICE_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({}) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Täglich 6 Uhr": {
+      "main": [
+        [
+          {
+            "node": "refresh_auto_list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {},
+  "tags": []
+}
