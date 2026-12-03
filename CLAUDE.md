@@ -17,7 +17,7 @@ Moe (Bewohner in beiden Haushalten, wechselt in der App), Astrid (Freundin, nur 
 - Demo in der Präsentation muss auf einem **physischen Android-Gerät** laufen.
 - App zweisprachig: `values` (de) und `values-ar` (ar, RTL), Sprache je Nutzer.
 - iOS-Web-App (PWA) nur als klickbares Mockup bzw. optionale Zusatzanforderung.
-- Backend: **Supabase** (Postgres, Auth, Realtime, RLS). Schema: `supabase\schema.sql` (validiert, noch nicht eingespielt). Projekt fehlt noch: Gratis-Limit (2 Projekte) erreicht, Moe entscheidet neue Pro-Organisation (~25 $/Monat) oder Pausieren eines Gratis-Projekts.
+- Backend: **Supabase**, Projekt `haushalts-app` (Ref `iunurbwyekxpcekstzxx`, eu-west-1, Micro) in der Organisation „Moe“ (Pro seit 03.12.2026, versehentlich gebucht; Plan: bis 07.12. finanzatelier pausieren und „Moe“ auf Free stellen, Widerruf an support@supabase.com). Der Supabase-Connector bleibt auf der alten Organisation (AutoSuchApp, finanzatelier); dieses Projekt wird über `supabase\db.py` verwaltet (Session-Pooler, Passwort aus Tresor: `apply`, `check`, `backup`, `restore`). Backups nach `E:\Backups\haushalts-app\`. Secret Keys (`sb_secret_…`) lehnt Supabase bei Browser-User-Agent mit 401 ab: eigenen User-Agent setzen.
 - Bot: **Telegram** (WhatsApp optional). Kein öffentlicher Port: Python-Brücke (`bot\bridge.py`) pollt Telegram, schreibt Sprachnachrichten lokal mit faster-whisper ab (GTX 1080 Ti, CPU-Fallback) und ruft den lokalen n8n-Webhook auf. n8n-Workflow: `bot_context` → **Claude-API** (strukturierte JSON-Ausgabe, Modell in `bot\settings.json`, Standard `claude-opus-5-5`; `claude-haiku-5-5` deutlich günstiger, Wahl liegt bei Moe) → `bot_apply` → Antwort. Codex/ChatGPT- oder Claude-Abo sind als API für n8n nicht nutzbar.
 - n8n 2.50.6 global per npm, nur 127.0.0.1:5678, Daten in `~\.n8n`, Logs in `%LOCALAPPDATA%\haushalts-bot`. Keys nur per Umgebungsvariable aus dem Windows-Tresor (`bot\start-bot.ps1`), Webhook-Secret wird bei jedem Start neu erzeugt. Workflows werden aus `n8n\build_workflows.py` erzeugt und per `n8n import:workflow` eingespielt; Änderungen dort machen, nicht nur in der n8n-Oberfläche.
 
@@ -47,10 +47,10 @@ Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). 
 - `mockup\design-canvas\` Quelle des klickbaren Mockups (Design-Canvas https://claude.ai/artifact/NzArUBKGXXcxQGDGdTLDeP)
 
 ## Secrets (Windows-Tresor, Dienst pc-manager)
-`anthropic-api-key`, `telegram-bot-token`, `haushalt-supabase-secret-key` (setzt Moe selbst).
+`anthropic-api-key`, `telegram-bot-token`, `haushalt-supabase-secret-key`, `haushalt-supabase-db-password` (setzt Moe selbst).
 
 ## Offen
-- Supabase-Projekt anlegen, Schema einspielen, URL in `bot\settings.json` und App-`local.properties`
+- Anthropic-Key und Telegram-Token fehlen noch, dann Bot Ende-zu-Ende testen
 - Android-Testgerät für die Demo
 - Android Studio ist noch nicht installiert (JDK 25 und adb sind vorhanden), BIOS-Virtualisierung aus
 - Autostart von n8n und Brücke bei Windows-Anmeldung (Aufgabenplanung), falls gewünscht

@@ -124,7 +124,11 @@ def js_with_constants(code: str) -> str:
 # ---------------------------------------------------------------------------
 # Bausteine
 # ---------------------------------------------------------------------------
-SUPABASE_HEADERS = {"parameters": [{"name": "apikey", "value": "={{ $env.HAUSHALT_SUPABASE_SERVICE_KEY }}"}]}
+# Supabase lehnt Secret Keys bei Browser-ähnlichem User-Agent ab, daher eine eigene Kennung
+SUPABASE_HEADERS = {"parameters": [
+    {"name": "apikey", "value": "={{ $env.HAUSHALT_SUPABASE_SERVICE_KEY }}"},
+    {"name": "User-Agent", "value": "haushalts-bot-n8n"},
+]}
 
 
 def supabase_rpc(name: str, fn: str, body_expr: str, pos: list[int]) -> dict:

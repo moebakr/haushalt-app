@@ -1,3 +1,4 @@
 requests>=2.32
 keyring>=25
 faster-whisper>=1.1
+psycopg[binary]>=3.2

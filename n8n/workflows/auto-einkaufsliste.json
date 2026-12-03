@@ -41,6 +41,10 @@
             {
               "name": "apikey",
               "value": "={{ $env.HAUSHALT_SUPABASE_SERVICE_KEY }}"
+            },
+            {
+              "name": "User-Agent",
+              "value": "haushalts-bot-n8n"
             }
           ]
         },
