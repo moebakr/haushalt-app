@@ -42,7 +42,8 @@ Prüfungsanmeldung war 05.–12.11.2026 in PRIMUSS (Moe prüft, ob er angemeldet
 
 ## Ordner
 Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). Keine Secrets und keine persönlichen Notizen committen (`docs/heute-abend.md` ist ignoriert). Pages: Moes GitHub-Konto hat eine Abrechnungssperre (Actions-Jobs starten nicht, Kosten 0 $), deshalb kommt die Web-App aus dem Branch `gh-pages` (= Inhalt von `web\`, Pages-Quelle „Deploy from a branch“, `gh-pages` / root) auf https://moebakr.github.io/haushalt-app/. Nach Änderungen in `web\` aktualisieren: `git push origin "$(git subtree split --prefix=web):gh-pages"`. `.github\workflows\pages.yml` bleibt für später (Quelle „GitHub Actions“), wenn die Sperre weg ist.
-- `web\` iPhone-Web-App (PWA), bisher nur Startseite
+- `web\` iPhone-Web-App (PWA, seit 04.12.2026 funktionsfähig): Anmelden, Haushalte, Einkaufsliste mit Live-Sync, DE/AR; supabase-js@2 vom CDN, `quickadd.js` = Port von QuickAddParser. Lokal testen: `.claude\launch.json` im PC-Manager („web-app“, Port 5173)
+- Demo-APK ohne Backend: `gradlew.bat assembleDebug -Pdemo`; fertige APKs (DEMO/LIVE) in `OneDrive\Haushalts-App APK\`
 - `docs\` Pitch (`pitch.md`), Checkliste (`heute-abend.md`), später Designbeschreibung, Testfälle
 - `app\` Android-Projekt (Kotlin/Compose, Demo-Repository ohne Backend lauffähig)
 - `supabase\schema.sql` Datenbank, RLS, RPCs für App und Bot
