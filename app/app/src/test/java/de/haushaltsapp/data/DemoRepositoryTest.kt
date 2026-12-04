@@ -151,7 +151,7 @@ class DemoRepositoryTest {
     val repo = demoRepository()
     repo.signIn("moe@demo.de", "demo123")
     val code = repo.createLinkCode(DemoData.M_MOE_LA)
-    assertTrue(code.matches(Regex("\d{6}")))
+    assertTrue(code.matches(Regex("\\d{6}")))
     assertTrue(repo.simulateTelegramLink(code))
     val me = repo.members(DemoData.HH_LANDSHUT).first().first { it.id == DemoData.M_MOE_LA }
     assertTrue(me.telegramLinked)

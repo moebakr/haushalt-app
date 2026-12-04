@@ -13,12 +13,12 @@ object QuickAddParser {
     "flasche", "flaschen", "becher", "glas", "gläser", "bund", "beutel",
   )
   private val pattern = Regex(
-    "^(\d+(?:[.,]\d+)?)\s*(?:x|×)?\s*(?:(${units.joinToString("|")})\.?\s+)?(.+)$",
+    "^(\\d+(?:[.,]\\d+)?)\\s*(?:x|×)?\\s*(?:(${units.joinToString("|")})\\.?\\s+)?(.+)$",
     RegexOption.IGNORE_CASE,
   )
 
   fun parse(input: String): QuickAdd? {
-    val text = normalizeDigits(input).trim().replace(Regex("\s+"), " ")
+    val text = normalizeDigits(input).trim().replace(Regex("\\s+"), " ")
     if (text.isEmpty()) return null
     val match = pattern.matchEntire(text) ?: return QuickAdd(1.0, null, text)
     val qty = match.groupValues[1].replace(',', '.').toDoubleOrNull()
