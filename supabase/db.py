@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -134,6 +135,11 @@ def restore(source: Path) -> None:
 
 
 def main() -> None:
+    if sys.stdout is None:  # pythonw (Aufgabenplanung): Ausgaben und Fehler ins Log statt ins Leere
+        log_dir = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "haushalts-bot"
+        log_dir.mkdir(parents=True, exist_ok=True)
+        sys.stdout = sys.stderr = open(log_dir / "backup.log", "a", encoding="utf-8", buffering=1)
+        print(f"--- {dt.datetime.now().isoformat(timespec='seconds')} db.py {' '.join(sys.argv[1:])}")
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     cmd, args = sys.argv[1], sys.argv[2:]

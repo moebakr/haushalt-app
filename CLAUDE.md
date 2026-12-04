@@ -17,7 +17,7 @@ Moe (Bewohner in beiden Haushalten, wechselt in der App), Astrid (Freundin, nur 
 - Demo in der Präsentation muss auf einem **physischen Android-Gerät** laufen.
 - App zweisprachig: `values` (de) und `values-ar` (ar, RTL), Sprache je Nutzer.
 - iOS-Web-App (PWA) nur als klickbares Mockup bzw. optionale Zusatzanforderung.
-- Backend: **Supabase**, Projekt `haushalts-app` (Ref `iunurbwyekxpcekstzxx`, eu-west-1, Micro) in der Organisation „Moe“ (Pro seit 03.12.2026, versehentlich gebucht; Plan: bis 07.12. finanzatelier pausieren und „Moe“ auf Free stellen, Widerruf an support@supabase.com). Der Supabase-Connector bleibt auf der alten Organisation (AutoSuchApp, finanzatelier); dieses Projekt wird über `supabase\db.py` verwaltet (Session-Pooler, Passwort aus Tresor: `apply`, `check`, `backup`, `restore`). Backups nach `E:\Backups\haushalts-app\`. Secret Keys (`sb_secret_…`) lehnt Supabase bei Browser-User-Agent mit 401 ab: eigenen User-Agent setzen.
+- Backend: **Supabase**, Projekt `haushalts-app` (Ref `iunurbwyekxpcekstzxx`, eu-west-1, Micro) in der Organisation „Moe“ (Pro seit 03.12.2026, versehentlich gebucht; Plan: bis 07.12. finanzatelier pausieren und „Moe“ auf Free stellen, Widerruf an support@supabase.com). Der Supabase-Connector bleibt auf der alten Organisation (AutoSuchApp, finanzatelier); dieses Projekt wird über `supabase\db.py` verwaltet (Session-Pooler, Passwort aus Tresor: `apply`, `check`, `backup`, `restore`). Backups nach `E:\Backups\haushalts-app\`, täglich 03:30 per Windows-Aufgabe „Haushalts-App Backup“ (pythonw, verpasste Läufe werden nachgeholt, Log `%LOCALAPPDATA%\haushalts-bot\backup.log`). Secret Keys (`sb_secret_…`) lehnt Supabase bei Browser-User-Agent mit 401 ab: eigenen User-Agent setzen.
 - Bot: **Telegram** (WhatsApp optional). Kein öffentlicher Port: Python-Brücke (`bot\bridge.py`) pollt Telegram, schreibt Sprachnachrichten lokal mit faster-whisper ab (GTX 1080 Ti, CPU-Fallback) und ruft den lokalen n8n-Webhook auf. n8n-Workflow: `bot_context` → **Claude-API** (strukturierte JSON-Ausgabe, Modell in `bot\settings.json`, Standard `claude-opus-5-5`; `claude-haiku-5-5` deutlich günstiger, Wahl liegt bei Moe) → `bot_apply` → Antwort. Codex/ChatGPT- oder Claude-Abo sind als API für n8n nicht nutzbar.
 - n8n 2.50.6 global per npm, nur 127.0.0.1:5678, Daten in `~\.n8n`, Logs in `%LOCALAPPDATA%\haushalts-bot`. Keys nur per Umgebungsvariable aus dem Windows-Tresor (`bot\start-bot.ps1`), Webhook-Secret wird bei jedem Start neu erzeugt. Workflows werden aus `n8n\build_workflows.py` erzeugt und per `n8n import:workflow` eingespielt; Änderungen dort machen, nicht nur in der n8n-Oberfläche.
 
@@ -37,7 +37,7 @@ Themenfindung (Pain-Points, Use-Cases, funktionale/nicht-funktionale Anforderung
 - Setup-Anleitung: `...\Moodle-Archiv\_Web\acidsepp.github.io\sites\mobileComputingWindows.md`
 
 ## Ordner
-Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). Keine Secrets und keine persönlichen Notizen committen (`docs/heute-abend.md` ist ignoriert). `web\` wird per `.github\workflows\pages.yml` auf https://moebakr.github.io/haushalt-app/ veröffentlicht.
+Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). Keine Secrets und keine persönlichen Notizen committen (`docs/heute-abend.md` ist ignoriert). Pages ist an, aber mit Quelle „Deploy from a branch“ (main, /): Startseite ist das README, die Web-App liegt unter https://moebakr.github.io/haushalt-app/web/. Damit `.github\workflows\pages.yml` `web\` direkt unter https://moebakr.github.io/haushalt-app/ veröffentlicht: Settings › Pages › Source „GitHub Actions“, dann den Workflow einmal starten.
 - `web\` iPhone-Web-App (PWA), bisher nur Startseite
 - `docs\` Pitch (`pitch.md`), Checkliste (`heute-abend.md`), später Designbeschreibung, Testfälle
 - `app\` Android-Projekt (Kotlin/Compose, Demo-Repository ohne Backend lauffähig)
@@ -52,5 +52,5 @@ Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). 
 ## Offen
 - Anthropic-Key und Telegram-Token fehlen noch, dann Bot Ende-zu-Ende testen
 - Android-Testgerät für die Demo
-- Android Studio ist noch nicht installiert (JDK 25 und adb sind vorhanden), BIOS-Virtualisierung aus
+- Android-App baut (63 Unit-Tests grün) und läuft im Emulator (Android Studio installiert, VT-x im BIOS an, AVD `Medium_Phone_API_37.0`); Konto in der App legt Moe selbst an
 - Autostart von n8n und Brücke bei Windows-Anmeldung (Aufgabenplanung), falls gewünscht
