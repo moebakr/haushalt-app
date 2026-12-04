@@ -290,7 +290,8 @@ declare
   c text;
 begin
   select * into m from public.members where id = p_member;
-  if not found or not (m.user_id = auth.uid() or private.is_owner(m.household_id)) then
+  -- coalesce: Bewohner ohne App haben user_id null; ohne coalesce wäre die Bedingung null und würde nie greifen
+  if not found or not (coalesce(m.user_id = auth.uid(), false) or private.is_owner(m.household_id)) then
     raise exception 'not allowed';
   end if;
   delete from public.link_codes where member_id = p_member or expires_at < now();

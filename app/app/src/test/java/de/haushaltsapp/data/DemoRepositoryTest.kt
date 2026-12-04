@@ -159,6 +159,19 @@ class DemoRepositoryTest {
   }
 
   @Test
+  fun `Codes für Bewohner ohne App erzeugt nur der Besitzer`() = runTest {
+    // Gegenstück zu supabase/test_db.py T27 (Lücke bei user_id null)
+    val repo = demoRepository()
+    repo.signIn("moe@demo.de", "demo123")
+    val opa = repo.addBotMember(DemoData.HH_LANDSHUT, "Opa", "de")
+    repo.signIn("astrid@demo.de", "demo123")
+    try {
+      repo.createLinkCode(opa.id)
+      fail("Astrid ist nicht Besitzerin")
+    } catch (e: RepositoryException) { /* ok */ }
+  }
+
+  @Test
   fun `neuer Haushalt mit Besitzer und Einladungscode`() = runTest {
     val repo = demoRepository(seed = false)
     repo.signUp("a@b.de", "123456")

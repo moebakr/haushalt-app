@@ -61,7 +61,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * Row Level Security sorgt serverseitig dafür, dass nur eigene Haushalte sichtbar sind (NF1).
  *
  * Live-Daten: Jeder Flow lädt die Tabelle des Haushalts, abonniert einen Realtime-Kanal auf diese Tabelle
- * (gefiltert nach household_id) und lädt bei jeder Änderung neu. Eigene Schreibzugriffe lösen zusätzlich
+ * (gefiltert nach household_id, Löschungen ungefiltert) und lädt bei jeder Änderung neu. Eigene Schreibzugriffe lösen zusätzlich
  * sofort ein Neuladen aus, damit die Oberfläche nicht auf das Realtime-Echo warten muss.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -361,13 +361,19 @@ class SupabaseRepository(
       val channel = if (householdId != null) {
         client.channel("$table-$householdId-${channelCounter.incrementAndGet()}")
       } else null
-      val remoteChanges: Flow<Unit> = channel
-        ?.postgresChangeFlow<PostgresAction>(schema = "public") {
-          this.table = table
-          filter("household_id", FilterOperator.EQ, householdId!!)
-        }
-        ?.map { }
-        ?: emptyFlow()
+      val remoteChanges: Flow<Unit> = channel?.let { ch ->
+        merge(
+          ch.postgresChangeFlow<PostgresAction>(schema = "public") {
+            this.table = table
+            filter("household_id", FilterOperator.EQ, householdId!!)
+          }.map { },
+          // Delete-Ereignisse lassen sich bei Supabase nicht filtern (kommen mit Filter gar nicht an):
+          // ohne Filter abonnieren, sie enthalten nur die ID; danach wird ohnehin per RLS neu geladen.
+          ch.postgresChangeFlow<PostgresAction.Delete>(schema = "public") {
+            this.table = table
+          }.map { },
+        )
+      } ?: emptyFlow()
       val ownChanges: Flow<Unit> = localChanges.filter { it == table }.map { }
 
       launch {
