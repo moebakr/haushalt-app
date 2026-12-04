@@ -25,11 +25,15 @@ Moe (Bewohner in beiden Haushalten, wechselt in der App), Astrid (Freundin, nur 
 - **04.12.2026, 12:50, J119:** Pitch nachholen = Milestone 1 (Weber ab 12:00 da). Vorlesung ist am selben Tag dorthin verschoben.
 - **18.12.2026:** Praktikum, Milestone 2
 - **10.01.2027, 23:59:** Abgabe als ZIP in Moodle (Code + Testdaten, 1–2 Seiten Designbeschreibung in 12 pt mit umgesetzten optionalen Anforderungen und „was ich anders machen würde“, Folien, Testfälle)
-- 15.01.2027: letztes Praktikum (nach der Abgabe)
-- Moodle „Terminwahl Projektpräsentation“ offen bis 10.01.2027
+- **13.01.2027, 10:30–12:00 oder 15.01.2027, 12:50–16:00:** Projektpräsentation mit Demo (Termin in Moodle „Terminwahl Projektpräsentation“ wählen, offen bis 10.01.2027); 15.01. ist auch das letzte Praktikum
+- **25.01.–13.02.2027:** Prüfungszeitraum, darin die **Klausur** (genauer Termin im Prüfungsplan der Fakultät, für WiSe 2026/27 Stand 04.12. noch nicht veröffentlicht)
 
-## Bewertung (je 25 %)
-Themenfindung (Pain-Points, Use-Cases, funktionale/nicht-funktionale Anforderungen, Mock-ups, Lösungsideen) · Dokumentation · Präsentation · Umsetzung (Milestones M1–M4).
+## Prüfung und Bewertung
+Modul **IM130 Mobile Computing**, Pflichtmodul Master Informatik, 5 ECTS. Laut Studien- und Prüfungsplan (Stand 25.11.2026) und Webers Einführungsfolien eine **Portfolioprüfung**:
+- **Klausur, 90 Minuten: 65 %** der Modulnote. Hilfsmittel: 1 DIN-A4-Blatt, beliebig beschrieben oder bedruckt. Stoff: Skripte (Kotlin, Android-Grundlagen, Jetpack Compose, Concurrency, …).
+- **Studienprojekt (Ausarbeitung): 35 %**, innerhalb des Projekts je 25 %: Themenfindung (Pain-Points, Use-Cases, funktionale/nicht-funktionale Anforderungen, Mock-ups, Lösungsideen) · Dokumentation · Präsentation · Umsetzung (Milestones M1–M4).
+- Praktikum: kein Leistungsnachweis, nur Feedbackgespräche zu den Milestones.
+Prüfungsanmeldung war 05.–12.11.2026 in PRIMUSS (Moe prüft, ob er angemeldet ist).
 
 ## Quellen
 - Kursarchiv: `C:\Users\Moe\OneDrive\Uni OneDrive Ordner\Moodle-Archiv\2026_27 WiSe Mobile Computing (Weber)\` (Skripte: Kotlin, Android-Grundlagen, Jetpack Compose, Concurrency; Projekt-PDF unter `03 Projekt\`)
