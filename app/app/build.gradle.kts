@@ -12,8 +12,11 @@ val localProperties = Properties().apply {
   if (file.exists()) file.inputStream().use { load(it) }
 }
 
+// gradlew assembleDebug -Pdemo baut eine Demo-APK mit Beispieldaten, auch wenn local.properties Supabase-Werte hat
+val demoBuild = providers.gradleProperty("demo").isPresent
+
 fun localProperty(name: String): String =
-  (localProperties.getProperty(name) ?: "").trim().replace("\"", "")
+  if (demoBuild) "" else (localProperties.getProperty(name) ?: "").trim().replace("\"", "")
 
 android {
   namespace = "de.haushaltsapp"
