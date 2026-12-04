@@ -30,6 +30,7 @@ import io.github.jan.supabase.realtime.Realtime
 import io.github.jan.supabase.realtime.channel
 import io.github.jan.supabase.realtime.postgresChangeFlow
 import io.github.jan.supabase.realtime.realtime
+import io.github.jan.supabase.serializer.KotlinXSerializer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -50,6 +51,7 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -71,7 +73,17 @@ class SupabaseRepository(
   scope: CoroutineScope,
 ) : HouseholdRepository {
 
+  companion object {
+    /**
+     * JSON-Einstellung für alle Antworten (wie der Standard von supabase-kt, hier ausdrücklich gesetzt):
+     * Die DTOs enthalten nicht jede Spalte (z. B. created_at bei Haushalten), unbekannte Felder werden ignoriert.
+     * SupabaseDtoTest liest damit echte API-Antworten aus supabase/test_api.py.
+     */
+    val JSON: Json = Json { ignoreUnknownKeys = true }
+  }
+
   private val client: SupabaseClient = createSupabaseClient(supabaseUrl, supabaseKey) {
+    defaultSerializer = KotlinXSerializer(JSON)
     install(Auth)
     install(Postgrest)
     install(Realtime)

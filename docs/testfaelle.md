@@ -1,6 +1,13 @@
 # Testfälle
 
-Drei Ebenen: automatische Datenbanktests gegen das echte Supabase-Projekt, Unit-Tests der Android-App und manuelle Tests auf dem Gerät.
+Vier Ebenen: Datenbanktests und API-/Realtime-Tests gegen das echte Supabase-Projekt, Unit-Tests der Android-App und manuelle Tests auf dem Gerät.
+
+| Ebene | Werkzeug | Stand 04.12.2026 |
+|---|---|---|
+| Datenbank (Rechte, RLS, RPCs, Trigger, Bot) | `supabase/test_db.py` | 40/40 |
+| Öffentliche API und Realtime (wie die App) | `supabase/test_api.py` | 15/15, Live-Sync 0,5–0,9 s |
+| Android-App (Unit-Tests) | `gradlew testDebugUnitTest` | 69/69 |
+| Gerät (manuell, M2) | Abschnitt 4 | offen |
 
 ## 1. Datenbank (automatisch, `supabase/test_db.py`)
 
@@ -57,16 +64,43 @@ Stand 04.12.2026: **40/40 bestanden.** T27 hat eine echte Sicherheitslücke gefu
 
 **Gefundener Fehler (T27):** `create_link_code` prüfte `m.user_id = auth.uid()`. Bewohner ohne App haben `user_id = null`, dadurch war die ganze Bedingung `null` und die Ausnahme wurde nie ausgelöst. Jeder angemeldete Nutzer hätte für fremde Bot-Bewohner einen Telegram-Code erzeugen und über den Bot in deren Haushalt schreiben können. Behoben mit `coalesce(..., false)` in `schema.sql` und `supabase/migrations/20261204_create_link_code_fix.sql`. Das Demo-Repository der App hatte den Fehler nicht; ein passender Unit-Test sichert das jetzt ab.
 
-## 2. Android-App (automatisch, Unit-Tests)
+## 2. Öffentliche API und Realtime (automatisch, `supabase/test_api.py`)
+
+```powershell
+bot\.venv\Scripts\python.exe supabase\test_api.py
+```
+
+Geht den Weg der App: Registrierung, Data API (PostgREST) mit echtem Nutzer-Token, Realtime über WebSocket mit denselben zwei Abos wie `SupabaseRepository` (gefiltert nach Haushalt, Löschungen ungefiltert). Zwei feste Testkonten `test-a@haushalt-app.test` und `test-b@haushalt-app.test` ohne Passwort; die Sitzungen entstehen über einen Admin-Magic-Link mit dem Secret Key aus dem Windows-Tresor. Der Testhaushalt wird am Ende gelöscht, das Konto aus API-01 ebenfalls. Nebenbei speichert der Test echte API-Antworten als Testdaten für die App (`app/app/src/test/resources/supabase/`, geprüft von `SupabaseDtoTest`).
+
+| Nr. | Prüfung | Anf. |
+|---|---|---|
+| API-01 | Registrieren liefert sofort eine Sitzung („Confirm email“ aus) | F1 |
+| API-02 | Ohne Anmeldung liefert die Data API keine Haushalte | NF1 |
+| API-03 | Ohne Anmeldung kein Haushalt anlegbar | NF1 |
+| API-04 | Testkonten angemeldet | F1 |
+| API-05 | Haushalt über die Data API anlegen | F1 |
+| API-06 | Zweites Konto tritt per Einladungscode bei | F1 |
+| API-07 | Realtime-Abo mit Nutzer-Token aktiv (beide Abos) | F4 |
+| API-08 | Neuer Eintrag kommt live beim anderen Konto an | F4 |
+| API-09 | … in unter 2 Sekunden inkl. Speichern (gemessen 0,92 s) | NF2 |
+| API-10 | Abhaken kommt live an (0,71 s) | F4, NF2 |
+| API-11 | Löschen kommt live an (0,52 s) | F4, NF2 |
+| API-12 | Ohne Anmeldung kommen keine Live-Daten an (RLS gilt auch für Realtime) | NF1 |
+| API-13 | Lösch-Ereignisse verraten höchstens die ID | NF1 |
+| API-14 | Besitzer löscht den Testhaushalt mit allen Einträgen | F1 |
+| API-15 | Echte API-Antworten als Testdaten für die App gespeichert | NF6 |
+
+## 3. Android-App (automatisch, Unit-Tests)
 
 ```powershell
 cd app; .\gradlew.bat testDebugUnitTest
 ```
 
-Stand 04.12.2026: **64 Tests in 11 Klassen, alle grün.**
+Stand 04.12.2026: **69 Tests in 12 Klassen, alle grün.**
 
 | Klasse | Tests | Inhalt |
 |---|---|---|
+| `SupabaseDtoTest` | 5 | Echte API-Antworten (aus `test_api.py`) mit den DTOs und der JSON-Einstellung der App lesen |
 | `DemoRepositoryTest` | 13 | Demo-Backend bildet die Regeln aus `schema.sql` nach (RLS, Eindeutigkeit, Auto-Liste, Codes) |
 | `ShoppingListViewModelTest` | 8 | Auto-Ergänzung, Schnelleingabe, Abhaken mit einem Tap, Löschen mit Rückgängig, Haushaltswechsel, Live-Änderungen anderer |
 | `QuickAddParserTest` | 7 | „2 l Milch“, „500 g Mehl“, arabische Ziffern |
@@ -79,7 +113,7 @@ Stand 04.12.2026: **64 Tests in 11 Klassen, alle grün.**
 | `OpenFoodFactsParseTest` | 3 | Antwort von Open Food Facts lesen |
 | `FinanceCalculatorTest` | 3 | Summen je Kategorie und Bewohner |
 
-## 3. Manuell auf dem Gerät (Meilenstein 2)
+## 4. Manuell auf dem Gerät (Meilenstein 2)
 
 Voraussetzung: App mit echtem Supabase-Projekt (`local.properties`), zwei Geräte oder Gerät + Emulator.
 

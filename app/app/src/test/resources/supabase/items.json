@@ -1,0 +1,44 @@
+[
+  {
+    "id": "b9fa8ff5-8231-45d0-910b-4c7c88277285",
+    "household_id": "bf08e283-21ec-4e1f-99f0-74f504ade76d",
+    "name": "Milch",
+    "category": "lebensmittel",
+    "kind": "recurring",
+    "interval_days": 7,
+    "default_qty": 2.0,
+    "unit": "l",
+    "barcode": null,
+    "last_price": null,
+    "last_bought_at": "2026-12-04T12:23:01.609764+00:00",
+    "created_at": "2026-12-04T12:23:00.059969+00:00"
+  },
+  {
+    "id": "0a0d6c01-cdfd-4fe3-a6b3-88e1ff134390",
+    "household_id": "bf08e283-21ec-4e1f-99f0-74f504ade76d",
+    "name": "Nutella",
+    "category": "lebensmittel",
+    "kind": "one_off",
+    "interval_days": null,
+    "default_qty": 1.0,
+    "unit": null,
+    "barcode": "4008400401621",
+    "last_price": null,
+    "last_bought_at": null,
+    "created_at": "2026-12-04T12:23:00.059969+00:00"
+  },
+  {
+    "id": "44f5082a-8734-45c4-a46f-7548dc8b3c83",
+    "household_id": "bf08e283-21ec-4e1f-99f0-74f504ade76d",
+    "name": "Spülmittel",
+    "category": "haushalt",
+    "kind": "recurring",
+    "interval_days": 30,
+    "default_qty": 1.0,
+    "unit": "Flasche",
+    "barcode": null,
+    "last_price": null,
+    "last_bought_at": "2026-10-25T12:22:59.295825+00:00",
+    "created_at": "2026-12-04T12:23:00.059969+00:00"
+  }
+]

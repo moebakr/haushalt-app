@@ -1,0 +1,50 @@
+[
+  {
+    "id": "a2c296e7-099c-4c6e-b8a4-baa19d235e02",
+    "household_id": "bf08e283-21ec-4e1f-99f0-74f504ade76d",
+    "item_id": "b9fa8ff5-8231-45d0-910b-4c7c88277285",
+    "name": "milch",
+    "qty": 1.0,
+    "unit": "l",
+    "note": null,
+    "status": "done",
+    "source": "app",
+    "added_by": "1334b255-9d45-4777-a398-8fd73fa57742",
+    "created_at": "2026-12-04T12:23:00.579195+00:00",
+    "done_at": "2026-12-04T12:23:01.609764+00:00",
+    "done_by": "1334b255-9d45-4777-a398-8fd73fa57742",
+    "purchase_id": null
+  },
+  {
+    "id": "ce67c636-d2d4-48e0-9d37-c12fb168b593",
+    "household_id": "bf08e283-21ec-4e1f-99f0-74f504ade76d",
+    "item_id": null,
+    "name": "Brot",
+    "qty": 1.5,
+    "unit": "kg",
+    "note": null,
+    "status": "open",
+    "source": "scan",
+    "added_by": "1334b255-9d45-4777-a398-8fd73fa57742",
+    "created_at": "2026-12-04T12:23:01.099558+00:00",
+    "done_at": null,
+    "done_by": null,
+    "purchase_id": null
+  },
+  {
+    "id": "6da7dc2d-4990-4c51-bd3f-da7161f7b7f7",
+    "household_id": "bf08e283-21ec-4e1f-99f0-74f504ade76d",
+    "item_id": "44f5082a-8734-45c4-a46f-7548dc8b3c83",
+    "name": "Spülmittel",
+    "qty": 1.0,
+    "unit": "Flasche",
+    "note": null,
+    "status": "open",
+    "source": "auto",
+    "added_by": null,
+    "created_at": "2026-12-04T12:23:02.660961+00:00",
+    "done_at": null,
+    "done_by": null,
+    "purchase_id": null
+  }
+]

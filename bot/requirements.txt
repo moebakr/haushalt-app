@@ -2,3 +2,4 @@ requests>=2.32
 keyring>=25
 faster-whisper>=1.1
 psycopg[binary]>=3.2
+websockets>=15  # nur für supabase/test_api.py (Realtime-Test)
