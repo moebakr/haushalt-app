@@ -37,7 +37,7 @@ Themenfindung (Pain-Points, Use-Cases, funktionale/nicht-funktionale Anforderung
 - Setup-Anleitung: `...\Moodle-Archiv\_Web\acidsepp.github.io\sites\mobileComputingWindows.md`
 
 ## Ordner
-Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). Keine Secrets und keine persönlichen Notizen committen (`docs/heute-abend.md` ist ignoriert). Pages ist an, aber mit Quelle „Deploy from a branch“ (main, /): Startseite ist das README, die Web-App liegt unter https://moebakr.github.io/haushalt-app/web/. Damit `.github\workflows\pages.yml` `web\` direkt unter https://moebakr.github.io/haushalt-app/ veröffentlicht: Settings › Pages › Source „GitHub Actions“, dann den Workflow einmal starten.
+Git-Repo: https://github.com/moebakr/haushalt-app (öffentlich, Branch `main`). Keine Secrets und keine persönlichen Notizen committen (`docs/heute-abend.md` ist ignoriert). `web\` wird per `.github\workflows\pages.yml` auf https://moebakr.github.io/haushalt-app/ veröffentlicht (Pages-Quelle „GitHub Actions“ seit 04.12.2026; der Workflow läuft bei Änderungen in `web\`).
 - `web\` iPhone-Web-App (PWA), bisher nur Startseite
 - `docs\` Pitch (`pitch.md`), Checkliste (`heute-abend.md`), später Designbeschreibung, Testfälle
 - `app\` Android-Projekt (Kotlin/Compose, Demo-Repository ohne Backend lauffähig)

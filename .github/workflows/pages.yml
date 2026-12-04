@@ -1,5 +1,5 @@
 # Veröffentlicht die Web-App (Ordner web/) auf GitHub Pages.
-# Einmalig im Repo: Settings › Pages › Build and deployment › Source: "GitHub Actions".
+# Voraussetzung (seit 04.12.2026 gesetzt): Settings › Pages › Build and deployment › Source: "GitHub Actions".
 name: Web-App auf GitHub Pages
 
 on:
